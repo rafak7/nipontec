@@ -1,0 +1,94 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Brand colors */
+  --vermelho-sinal: #C8102E;
+  --vermelho-brasa: #8B0A1E;
+  
+  /* Dark neutrals */
+  --preto-carbono: #1A1A1A;
+  --grafite: #2C2C2A;
+  --chumbo: #444441;
+  
+  /* Light neutrals */
+  --offwhite: #F5F5F2;
+  --cinza-claro: #E8E6DF;
+  --rosa-claro: #F7C1C1;
+  --muted-light: #B4B2A9;
+  
+  /* Semantic tokens */
+  --background: var(--offwhite);
+  --foreground: var(--preto-carbono);
+  --card: #ffffff;
+  --card-foreground: var(--preto-carbono);
+  --primary: var(--vermelho-sinal);
+  --primary-foreground: #ffffff;
+  --secondary: var(--preto-carbono);
+  --secondary-foreground: #ffffff;
+  --muted: var(--cinza-claro);
+  --muted-foreground: var(--chumbo);
+  --border: var(--cinza-claro);
+  --input: var(--cinza-claro);
+  --ring: var(--vermelho-sinal);
+  --radius: 2px;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+  --font-body: 'IBM Plex Sans', system-ui, sans-serif;
+  
+  --color-vermelho-sinal: var(--vermelho-sinal);
+  --color-vermelho-brasa: var(--vermelho-brasa);
+  --color-preto-carbono: var(--preto-carbono);
+  --color-grafite: var(--grafite);
+  --color-chumbo: var(--chumbo);
+  --color-offwhite: var(--offwhite);
+  --color-cinza-claro: var(--cinza-claro);
+  --color-rosa-claro: var(--rosa-claro);
+  --color-muted-light: var(--muted-light);
+  
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  
+  --radius-sm: calc(var(--radius));
+  --radius-md: calc(var(--radius) + 2px);
+  --radius-lg: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+  }
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@keyframes tab-pop {
+  0% { transform: scale(0.95); }
+  50% { transform: scale(1.08); }
+  100% { transform: scale(1.03); }
+}
+
+.animate-tab-pop {
+  animation: tab-pop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
